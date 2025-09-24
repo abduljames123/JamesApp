@@ -1,5 +1,7 @@
 package com.example.jamesapp
 
+import android.content.Intent
+import android.net.Uri
 import android.os.Bundle
 import android.util.Log
 import android.view.View
@@ -15,22 +17,37 @@ class MainActivity : AppCompatActivity() {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_main)
 
-        // 👉 Logging ditaruh di sini
         Log.d("TestDebug", "Hello World, ini saya")
 
         val mShowCount = findViewById<TextView>(R.id.show_count)
         val buttonCountUp = findViewById<Button>(R.id.button_count)
         val buttonToast = findViewById<Button>(R.id.button_toast)
+        val buttonSwitchPage = findViewById<Button>(R.id.button_switchpage)
+        val buttonBrowser = findViewById<Button>(R.id.button_browser)
 
-        buttonCountUp.setOnClickListener(View.OnClickListener {
+        // Count
+        buttonCountUp.setOnClickListener {
             mCount++
             mShowCount.text = mCount.toString()
-        })
+        }
 
-        buttonToast.setOnClickListener(View.OnClickListener {
+        // Toast
+        buttonToast.setOnClickListener {
             val tulisan: String = mShowCount.text.toString()
             val toast = Toast.makeText(this, "Angka yang dimunculkan $tulisan", Toast.LENGTH_LONG)
             toast.show()
-        })
+        }
+
+        // Explicit Intent (pindah halaman)
+        buttonSwitchPage.setOnClickListener {
+            val intent = Intent(this, MainActivity2::class.java)
+            startActivity(intent)
+        }
+
+        // Implicit Intent (buka browser)
+        buttonBrowser.setOnClickListener {
+            val intentBrowse = Intent(Intent.ACTION_VIEW, Uri.parse("https://www.google.com/"))
+            startActivity(intentBrowse)
+        }
     }
 }
